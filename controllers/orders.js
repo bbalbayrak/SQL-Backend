@@ -9,6 +9,9 @@ exports.createOrder = async (req, res, next) => {
 
   const newOrder = await Orders.createOrder(customerId);
 
+    const currency = newOrder.payment.currency;
+  newOrder.label = `${newOrder.id} (${currency})`;
+
   return res.status(201).json({ message: "New order created (master)", order: newOrder });
 };
 
