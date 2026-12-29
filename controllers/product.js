@@ -41,6 +41,10 @@ exports.productDetails = async (req, res, next) => {
         return res.status(404).json({ message: 'Product can not be found !' });
     }
 
+        const discountRate = product.discount.rate;
+    product.finalPrice = product.price * (1 - discountRate);
+
+
     return res
         .status(200)
         .json({ message: 'Product Successfully Fetched !', product: product });
